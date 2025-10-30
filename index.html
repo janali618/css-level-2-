@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Appointment Landing Page</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom font setup using Inter as required by default guidelines */
+        :root {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-blue': '#2563EB', 
+                        'accent-light': '#DBEAFE', 
+                    }
+                }
+            }
+        }
+    </script>
+<body class="bg-gray-50 antialiased">
+
+    <!-- 1. Navigation Bar -->
+    <header class="bg-primary-blue shadow-lg">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <!-- Logo/Text -->
+            <div class="text-xl font-extrabold text-white tracking-wider">
+                Doctor Appointment
+            </div>
+
+            <!-- Links (Right) -->
+            <div class="hidden md:flex space-x-8 text-white">
+                <a href="#hero" class="hover:text-blue-200 transition duration-150 font-medium">Home</a>
+                <a href="#services" class="hover:text-blue-200 transition duration-150 font-medium">Services</a>
+                <a href="#" class="hover:text-blue-200 transition duration-150 font-medium">Doctors</a>
+                <a href="#" class="hover:text-blue-200 transition duration-150 font-medium">Contact</a>
+            </div>
+
+            <!-- Mobile Menu Button (Hamburger) - Not fully implemented but included for structure -->
+            <button class="md:hidden text-white focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- 2. Hero Section -->
+        <section id="hero" class="py-20 md:py-32 bg-primary-blue text-white overflow-hidden relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-center justify-between">
+                
+                <!-- Text Content -->
+                <div class="lg:w-1/2 mb-12 lg:mb-0 text-center lg:text-left">
+                    <h1 class="text-5xl md:text-6xl font-extrabold mb-4 leading-tight">
+                        Welcome to Doctor Appointment
+                    </h1>
+                    <p class="text-xl md:text-2xl font-light mb-8 opacity-90">
+                        Book your appointment with ease!
+                    </p>
+                    <a href="#services" class="inline-block px-8 py-3 bg-white text-primary-blue font-bold rounded-full shadow-lg hover:bg-gray-100 transition duration-300 transform hover:scale-105">
+                        View Services
+                    </a>
+                </div>
+
+                <!-- Appointment Form -->
+                <div class="lg:w-5/12 w-full">
+                    <div class="bg-white p-6 sm:p-8 rounded-xl shadow-2xl">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">Book Your Visit</h2>
+                        <form action="#" method="POST">
+                            <div class="mb-4">
+                                <label for="full_name" class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+                                <input type="text" id="full_name" name="full_name" placeholder="name" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-primary-blue focus:border-primary-blue transition duration-150" aria-label="Full Name">
+                            </div>
+                            <div class="mb-4">
+                                <label for="email_address" class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                                <input type="email" id="email_address" name="email_address" placeholder="you@example.com" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-primary-blue focus:border-primary-blue transition duration-150" aria-label="Email Address">
+                            </div>
+                            <div class="mb-6">
+                                <label for="appointment_date" class="block text-sm font-medium text-gray-700 mb-2">Appointment Date</label>
+                                <input type="date" id="appointment_date" name="appointment_date" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-primary-blue focus:border-primary-blue transition duration-150" aria-label="Appointment Date">
+                            </div>
+                            <button type="submit" class="w-full bg-primary-blue text-white py-3 rounded-lg font-bold hover:bg-blue-700 transition duration-300 shadow-md">
+                                Request Appointment
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Services Section -->
+        <section id="services" class="py-16 md:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <!-- Section Title and Subtitle -->
+                <h2 class="text-4xl font-extrabold text-gray-900 mb-3">Our Services</h2>
+                <p class="text-lg text-gray-600 mb-12">
+                    We know managing your health can be stressful, so we have everything in one place!
+                </p>
+
+                <!-- Service Cards Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    
+                    <!-- Card 1: Health Care -->
+                    <div class="bg-accent-light p-6 rounded-xl shadow-xl transition transform hover:scale-[1.02] duration-300 border border-blue-200">
+                        <img src="https://placehold.co/400x250/2563EB/ffffff?text=Health+Care" alt="Health Care" class="w-full h-40 object-cover rounded-lg mb-4 shadow-md" onerror="this.onerror=null;this.src='https://placehold.co/400x250/2563EB/ffffff?text=Health+Care'">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-2">Health Care</h3>
+                        <p class="text-sm text-gray-600 mb-1">Time: <span class="font-semibold text-primary-blue">08:00 PM</span></p>
+                        <p class="text-sm text-gray-600 mb-4">Doctor: <span class="font-semibold text-gray-800">DR. Mia roades</span></p>
+                        <button class="w-full bg-primary-blue text-white py-2 rounded-lg font-medium hover:bg-blue-700 transition duration-200">
+                            Book Now
+                        </button>
+                    </div>
+
+                    <!-- Card 2: Dental -->
+                    <div class="bg-accent-light p-6 rounded-xl shadow-xl transition transform hover:scale-[1.02] duration-300 border border-blue-200">
+                        <img src="https://placehold.co/400x250/10B981/ffffff?text=Dental+Services" alt="Dental Services" class="w-full h-40 object-cover rounded-lg mb-4 shadow-md" onerror="this.onerror=null;this.src='https://placehold.co/400x250/10B981/ffffff?text=Dental+Services'">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-2">Dental Services</h3>
+                        <p class="text-sm text-gray-600 mb-1">Time: <span class="font-semibold text-primary-blue">08:00 PM</span></p>
+                        <p class="text-sm text-gray-600 mb-4">Doctor: <span class="font-semibold text-gray-800">DR. Johny david</span></p>
+                        <button class="w-full bg-primary-blue text-white py-2 rounded-lg font-medium hover:bg-blue-700 transition duration-200">
+                            Book Now
+                        </button>
+                    </div>
+
+                    <!-- Card 3: OPD Services -->
+                    <div class="bg-accent-light p-6 rounded-xl shadow-xl transition transform hover:scale-[1.02] duration-300 border border-blue-200">
+                        <img src="https://placehold.co/400x250/F59E0B/ffffff?text=OPD+Consultation" alt="OPD Consultation" class="w-full h-40 object-cover rounded-lg mb-4 shadow-md" onerror="this.onerror=null;this.src='https://placehold.co/400x250/F59E0B/ffffff?text=OPD+Consultation'">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-2">OPD Services</h3>
+                        <p class="text-sm text-gray-600 mb-1">Time: <span class="font-semibold text-primary-blue">08:00 PM</span></p>
+                        <p class="text-sm text-gray-600 mb-4">Doctor: <span class="font-semibold text-gray-800">DR. comatozze</span></p>
+                        <button class="w-full bg-primary-blue text-white py-2 rounded-lg font-medium hover:bg-blue-700 transition duration-200">
+                            Book Now
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 4. Footer -->
+    <footer class="bg-gray-800 py-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-gray-400 text-sm">
+                &copy; 2024 Doctor Appointment. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>
